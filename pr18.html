@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#toasts {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+.toast {
+    background: #333;
+    color: white;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 4px;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+</style>
+</head>
+<body>
+<button onclick="addToast()">добавить уведомление(проверка)</button>
+<div id="toasts"></div>
+<script>
+let counter = 0;
+
+function addToast() {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'уведомление ' + ++counter;
+    
+    document.getElementById('toasts').appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+</script>
+</body>
+</html>
